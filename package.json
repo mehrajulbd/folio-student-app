@@ -1,0 +1,43 @@
+{
+  "name": "folio-registry",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node -r dotenv/config prisma/seed.mjs",
+    "seed:demo": "node -r dotenv/config prisma/seed.mjs --demo",
+    "setup": "npm run db:generate && npm run db:migrate && npm run db:seed",
+    "test": "node --test tests/rules.test.mjs",
+    "test:e2e": "node -r dotenv/config scripts/walkthrough.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "csv-parse": "^6.1.0",
+    "dotenv": "16.6.1",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.2",
+    "lucide-react": "0.577.0",
+    "luxon": "^3.7.2",
+    "mammoth": "^1.13.0",
+    "next": "^16.2.9",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "prisma": "6.19.3",
+    "tailwindcss": "3.4.17"
+  }
+}

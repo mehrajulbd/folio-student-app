@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  STUDENT
+}
+
+enum Status {
+  Enrolled
+  Deferred
+  Withdrawn
+  Completed
+}
+
+model Settings {
+  id         Int     @id @default(1)
+  currency   String
+  zone       String
+  dueDays    Int     @default(30)
+  demoSeeded Boolean @default(false)
+  setupComplete Boolean @default(true)
+  setupRevision Int @default(0)
+  seedCounts Json?
+}
+
+model DemoFixture {
+  key String @id
+}
+
+model Account {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  name     String
+  hash     String
+  role     Role
+  sessions Session[]
+  student  Student?
+}
+
+model Session {
+  digest    String   @id
+  accountId Int
+  expires   DateTime
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([expires])
+}
+
+model Programme {
+  id      Int     @id @default(autoincrement())
+  name    String  @unique
+  fee     Int
+  batches Batch[]
+}
+
+model Batch {
+  id          Int        @id @default(autoincrement())
+  programmeId Int
+  name        String
+  year        Int
+  programme   Programme  @relation(fields: [programmeId], references: [id])
+  students    Student[]
+  offerings   Offering[]
+
+  @@unique([programmeId, name, year])
+}
+
+model Course {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  offerings Offering[]
+}
+
+model Offering {
+  id          Int          @id @default(autoincrement())
+  courseId    Int
+  batchId     Int
+  course      Course       @relation(fields: [courseId], references: [id])
+  batch       Batch        @relation(fields: [batchId], references: [id])
+  assessments Assessment[]
+
+  @@unique([courseId, batchId])
+}
+
+model Student {
+  id          Int          @id @default(autoincrement())
+  accountId   Int          @unique
+  account     Account      @relation(fields: [accountId], references: [id])
+  birthDate   String
+  entryYear   Int
+  batchId     Int
+  batch       Batch        @relation(fields: [batchId], references: [id])
+  status      Status       @default(Enrolled)
+  charges     Charge[]
+  cases       Review[]
+  submissions Submission[]
+  release     Json?
+  publishedAt DateTime?
+}
+
+model Charge {
+  id        Int     @id @default(autoincrement())
+  studentId Int
+  student   Student @relation(fields: [studentId], references: [id])
+  label     String
+  amount    Int
+  due       String
+  entries   Entry[]
+
+  @@index([studentId])
+}
+
+model Entry {
+  id        Int      @id @default(autoincrement())
+  chargeId  Int
+  charge    Charge   @relation(fields: [chargeId], references: [id])
+  amount    Int
+  kind      String
+  reference String
+  receiptName String?
+  date      String
+  author    String
+  created   DateTime @default(now())
+
+  @@unique([chargeId, reference])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  student   Student  @relation(fields: [studentId], references: [id])
+  kind      String
+  detail    String
+  chargeId  Int?
+  amount    Int      @default(0)
+  resolved  Boolean  @default(false)
+  decision  String?
+  author    String
+  reviewer  String?
+  created   DateTime @default(now())
+}
+
+model Assessment {
+  id          Int          @id @default(autoincrement())
+  title       String
+  offeringId  Int
+  offering    Offering     @relation(fields: [offeringId], references: [id])
+  deadline    DateTime
+  submissions Submission[]
+}
+
+model Submission {
+  id           Int        @id @default(autoincrement())
+  assessmentId Int
+  studentId    Int
+  student      Student    @relation(fields: [studentId], references: [id])
+  assessment   Assessment @relation(fields: [assessmentId], references: [id])
+  filename     String
+  content      Bytes
+  mime         String
+  received     DateTime
+  late         Boolean
+  revision     Int        @default(1)
+  grade        Int?
+
+  @@unique([assessmentId, studentId])
+}

@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: registry
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node scripts/configure.mjs first}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - registry_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U registry -d registry"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://registry:${POSTGRES_PASSWORD}@db:5432/registry
+      DIRECT_URL: postgresql://registry:${POSTGRES_PASSWORD}@db:5432/registry
+    command: ["sh","-c","npm run db:migrate && npm run db:seed && npm start"]
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  registry_data:

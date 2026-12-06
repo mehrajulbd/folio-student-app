@@ -1,0 +1,1 @@
+CREATE TABLE "DemoFixture" ("key" TEXT PRIMARY KEY);

@@ -1,0 +1,4 @@
+ALTER TABLE "Settings"
+  ADD COLUMN "setupComplete" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN "setupRevision" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN "seedCounts" JSONB;

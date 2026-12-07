@@ -2,9 +2,13 @@
 
 Folio Registry connects enrolment, fees, coursework and published results in a single student record. It uses Next.js App Router, React, Prisma and PostgreSQL.
 
+> **Try it live, no setup needed.** A demo deployment is running at **[folio-student.vercel.app](https://folio-student.vercel.app/login)**. On the sign-in screen, pick a demo account. The email and password fill in automatically, so you can go straight to the [reviewer walkthrough](#three-minute-reviewer-walkthrough). The [reviewer presentation](https://folio-student.vercel.app/presentation) is live too.
+>
+> The live demo is shared, so other visitors may have changed records. To get a clean copy you control, run it locally with the quick start below.
+
 ## Quick start
 
-With **Node.js 22.13+** and **Docker Compose** running, open a terminal in the folder containing `package.json`. These commands work in PowerShell, macOS and Linux.
+To run your own copy: with **Node.js 22.13+** and **Docker Compose** running, open a terminal in the folder containing `package.json`. These commands work in PowerShell, macOS and Linux.
 
 ```sh
 node scripts/configure.mjs
@@ -34,7 +38,7 @@ Start with the default USD demo. On the sign-in screen, select a demo account an
 
 ![Noor’s marksheet before republication, showing a released 65, a zero and a pending result](docs/screenshots/marksheet.png)
 
-The [reviewer presentation](http://localhost:3000/presentation) explains the business rules, schema and development decisions. Open it from sign-in or the staff sidebar.
+The reviewer presentation ([local](http://localhost:3000/presentation) · [live](https://folio-student.vercel.app/presentation)) explains the business rules, schema and development decisions. Open it from sign-in or the staff sidebar.
 
 ## Explore the other workflows
 

@@ -183,7 +183,7 @@ The browser suite creates and removes its own test schema. You can set `CHROME_P
 
 For a private deployment, set `DEMO_MODE=false` and supply `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 12 characters) before the first setup. Demo presets use the locally generated `DEMO_PASSWORD` when demo mode is enabled. `REGISTRY_CURRENCY` and `REGISTRY_TIMEZONE` provide the initial currency and institutional timezone.
 
-For Vercel with Supabase, point both database URLs at the same private registry schema. Use the pooled connection for `DATABASE_URL` and a migration-compatible direct or session connection for `DIRECT_URL`. Run `npm run setup` once for a new environment, `npm run db:migrate` on subsequent releases, and `npm run build` for the app.
+For Vercel with Supabase, point both database URLs at the same private registry schema. Use the pooled connection for `DATABASE_URL` and a migration-compatible direct or session connection for `DIRECT_URL`. Run `npm run setup` once for a new environment, `npm run db:migrate` on subsequent releases, and `npm run build` for the app. The step-by-step guide is in [docs/deploy-vercel-supabase.md](docs/deploy-vercel-supabase.md), and the connection-string formats are in [`.env.supabase.example`](.env.supabase.example).
 
 </details>
 
